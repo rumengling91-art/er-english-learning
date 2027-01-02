@@ -4,22 +4,34 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#e7f5f1">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#032723">
 <meta name="description" content="急诊英语学习平台：570句急诊场景英语，流程、病种、外科、对话练习与实战速查，点读发音。">
 <link rel="icon" href="data:,">
 <title>急诊英语学习平台</title>
 <style>
+/* 配色取自院徽：外圈蓝绿 #0e9f8a 为主色，按钮/文字用同色系加深版保证对比度，
+   --blue 为院徽内圈下部的蓝青，橙色仅作必备/收藏的功能点缀 */
 :root{
   color-scheme:light dark;
-  --bg:#f4f8f8;--surface:#ffffff;--surface-alt:#eaf2f2;--text:#102a43;--dim:#5a6b73;
-  --border:#dce7e9;--accent:#0b5563;--accent-strong:#083f49;--on-accent:#ffffff;
-  --amber:#b97a1a;--amber-bg:#fdf3e0;--danger:#b3352b;--danger-bg:#fbeeec;
-  --good:#1e7d4f;--good-bg:#e8f4ec;--radius:16px;
+  --bg:#e7f5f1;--surface:#ffffff;--surface-alt:#d7efe7;--text:#053a32;--dim:#487168;
+  --border:#b9dfd3;--accent:#077f68;--accent-strong:#056b58;--on-accent:#ffffff;
+  --blue:#0a8fa3;--green:#0e9f8a;
+  --hero-grad:linear-gradient(128deg,#08917a 0%,#078571 52%,#056b5c 100%);
+  --hero-btn-ink:#056b58;
+  --amber:#9c520a;--amber-bg:#fbeedd;--danger:#b3352b;--danger-bg:#fbeeec;
+  --good:#177a52;--good-bg:#dcf2e4;--radius:16px;
 }
 @media (prefers-color-scheme:dark){
-  :root{--bg:#0c1b24;--surface:#122a36;--surface-alt:#173544;--text:#eaf3f5;--dim:#9db4bc;
-  --border:#21414f;--accent:#2e9db4;--accent-strong:#3fb6c9;--on-accent:#06222b;
-  --amber:#e8a33d;--amber-bg:#3a2c14;--danger:#ff8a7d;--danger-bg:#3d1d1a;--good:#6fce9c;--good-bg:#14301f;}
+  :root{--bg:#032723;--surface:#0a3a33;--surface-alt:#0f4a40;--text:#e7f6f1;--dim:#a5ccc1;
+  --border:#18594c;--accent:#20bd9e;--accent-strong:#45d6b6;--on-accent:#03231c;
+  --blue:#35bccd;--green:#2fd3ae;
+  --hero-grad:linear-gradient(128deg,#07755f 0%,#065f4f 55%,#04493d 100%);
+  --hero-btn-ink:#056b58;
+  --amber:#f0a35e;--amber-bg:#3a2a12;--danger:#ff8a7d;--danger-bg:#3d1d1a;--good:#5fd3a5;--good-bg:#0f3527;}
 }
+::selection{background:var(--green);color:#fff}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent-strong);outline-offset:2px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--text);
   font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
@@ -39,18 +51,19 @@ header.top{position:sticky;top:0;z-index:40;border-bottom:1px solid var(--border
   padding-top:env(safe-area-inset-top,0px)}
 .hdr-in{max-width:768px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:12px 16px}
 .hdr-title{font-size:17px;font-weight:700;line-height:1.25}
-.hdr-sub{font-size:12px;line-height:1.25;color:var(--dim)}
+.hdr-sub{font-size:12px;line-height:1.25;font-weight:600;color:var(--accent)}
 .hdr-btns{display:flex;gap:8px}
 .icon-round{display:flex;width:44px;height:44px;align-items:center;justify-content:center;
   border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--text)}
 .icon-round.amber{color:var(--amber)}
-/* 首页大卡（原版深青实色） */
-.hero{border-radius:var(--radius);background:var(--accent-strong);padding:20px;color:#fff}
+/* 首页大卡：院徽蓝绿 */
+.hero{border-radius:var(--radius);background:var(--hero-grad);padding:20px;color:#fff;
+  box-shadow:0 10px 24px rgba(4,105,86,.28),inset 0 0 0 1px rgba(255,255,255,.16)}
 .hero .eyebrow{font-size:15px;opacity:.85}
 .hero h1{margin-top:4px;font-size:26px;font-weight:700;line-height:1.25}
 .hero .hero-sub{margin-top:4px;font-size:15px;opacity:.85}
 .hero-btn{margin-top:16px;display:flex;width:100%;align-items:center;justify-content:center;gap:8px;
-  border-radius:999px;background:#fff;padding:16px 0;font-size:18px;font-weight:700;color:var(--accent-strong)}
+  border-radius:999px;background:#fff;padding:16px 0;font-size:18px;font-weight:700;color:var(--hero-btn-ink)}
 /* 测试声音 */
 .test-sound{margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
 .test-btn{display:flex;align-items:center;gap:8px;border-radius:999px;background:var(--amber-bg);
@@ -73,7 +86,7 @@ header.top{position:sticky;top:0;z-index:40;border-bottom:1px solid var(--border
 .today-stats{display:flex;flex-wrap:wrap;column-gap:24px;row-gap:8px;font-size:15px;color:var(--dim)}
 .today-stats b{color:var(--text)}
 .bar{margin-top:12px;height:10px;overflow:hidden;border-radius:999px;background:var(--surface-alt)}
-.bar i{display:block;height:100%;border-radius:999px;background:var(--accent)}
+.bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--blue),var(--green))}
 .today-note{margin-top:8px;font-size:14px;color:var(--dim)}
 .btn-row{margin-top:16px;display:flex;gap:12px}
 .pill-btn{display:flex;flex:1;align-items:center;justify-content:center;gap:8px;border-radius:999px;
@@ -83,7 +96,7 @@ header.top{position:sticky;top:0;z-index:40;border-bottom:1px solid var(--border
 /* 院内位置 */
 .loc-card{margin-top:24px;padding:16px}
 .loc-card.flush{margin-top:0}
-.loc-head{margin-bottom:4px;display:flex;align-items:center;gap:8px;color:var(--accent-strong)}
+.loc-head{margin-bottom:4px;display:flex;align-items:center;gap:8px;color:var(--accent)}
 .loc-head h2{font-size:19px;font-weight:700;color:var(--text)}
 .loc-note{margin-bottom:12px;font-size:14px;color:var(--dim)}
 .loc-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--border)}
@@ -133,7 +146,7 @@ header.top{position:sticky;top:0;z-index:40;border-bottom:1px solid var(--border
 .sp-btn.lg{gap:8px;padding:12px 20px;font-size:16px}
 /* 句卡 */
 .sent{border-radius:var(--radius);border:1px solid var(--border);background:var(--surface);
-  padding:16px;box-shadow:0 1px 3px rgba(16,42,67,.05)}
+  padding:16px;box-shadow:0 2px 10px rgba(4,80,66,.06)}
 .sent-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .sent-en{font-size:21px;font-weight:600;line-height:1.375}
 .sent-en.big{font-size:26px}
@@ -143,7 +156,7 @@ header.top{position:sticky;top:0;z-index:40;border-bottom:1px solid var(--border
 .sent-meta{margin-top:4px;font-size:14px;color:var(--dim)}
 .sent-actions{margin-top:12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .show-btn{border-radius:999px;border:1px solid var(--accent);padding:8px 16px;
-  font-size:14px;font-weight:600;color:var(--accent-strong)}
+  font-size:14px;font-weight:600;color:var(--accent)}
 .sent-right{margin-left:auto;display:flex;gap:4px;align-items:center}
 .fav-btn{display:flex;width:40px;height:40px;align-items:center;justify-content:center;
   border-radius:999px;color:var(--dim)}
@@ -264,17 +277,23 @@ header.top{position:sticky;top:0;z-index:40;border-bottom:1px solid var(--border
 .done-sub{margin-top:8px;font-size:16px;color:var(--dim);line-height:1.6}
 .done-btns{margin-top:20px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
 .done-btn{display:flex;align-items:center;gap:8px;border-radius:999px;padding:12px 20px;font-weight:600;font-size:16px}
+/* 院徽蓝青 / 蓝绿图标交替 */
+.list-col .list-row:nth-child(even) .row-icon{color:var(--accent)}
+.pack-grid .pack-card:nth-child(even) .row-icon{color:var(--accent)}
+.quick-grid .quick-tile:nth-child(3n+2):not(.injured){color:var(--accent)}
+.card,.list-row,.pack-card,.quick-tile,.word-card,.num-row,.stat{box-shadow:0 2px 10px rgba(4,80,66,.05)}
 /* 底部导航（原版） */
 nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;border-top:1px solid var(--border);
   background:var(--surface);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 .tabs-in{max-width:768px;margin:0 auto;display:grid;grid-template-columns:repeat(7,1fr)}
-nav.tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 0;color:var(--dim)}
+nav.tabs button{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 0;color:var(--dim)}
+nav.tabs button.on::after{content:"";position:absolute;top:0;width:22px;height:3px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,var(--blue),var(--green))}
 nav.tabs button.on{color:var(--accent-strong)}
 nav.tabs button span{font-size:12px;font-weight:500}
 nav.tabs button.on span{font-weight:700}
-/* 给患者看（原版全屏深青） */
+/* 给患者看：全屏院徽蓝绿 */
 .overlay{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;
-  background:var(--accent-strong);color:#fff;padding:0 24px;
+  background:var(--hero-grad);color:#fff;padding:0 24px;
   padding-top:env(safe-area-inset-top,0px);
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 .ov-head{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
